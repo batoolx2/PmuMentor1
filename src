@@ -1,0 +1,19 @@
+import java.util.HashMap;
+
+public class UserService {
+    private HashMap<String, String> users = new HashMap<>();
+
+    public boolean createAccount(String email, String password) {
+        if (!email.endsWith("@pmu.edu.sa")) {
+            System.out.println("Email must be PMU email.");
+            return false;
+        }
+        if (password.length() < 6) {
+            System.out.println("Password must be at least 6 characters.");
+            return false;
+        }
+        users.put(email, password);
+        System.out.println("Account created successfully!");
+        return true;
+    }
+}
